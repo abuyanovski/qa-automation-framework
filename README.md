@@ -140,6 +140,7 @@ The framework reads settings from environment variables in [config/config.py](co
 
 - `BASE_URL` exists in config, but the current SauceDemo page objects still use direct page URLs.
 - UI tests select browsers with the pytest `--browser` option or the `BROWSER` environment variable. Supported values are `chrome`, `firefox`, `all`, or comma-separated values such as `chrome,firefox`. The command-line option takes precedence.
+- Without `CHROMEDRIVER_PATH`, webdriver-manager reuses or downloads the ChromeDriver that matches the installed Chrome version.
 - The GitHub Actions workflow sets `HEADLESS=true` for CI runs.
 - The shared API client returns raw responses, so negative REST cases can assert expected error payloads such as `400`, `404`, and later `422` directly in pytest.
 
