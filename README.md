@@ -1,11 +1,11 @@
 # Selenium QA Automation Framework
 
-![Python 3.9+](docs/badges/python.svg)
-![Selenium WebDriver](docs/badges/selenium.svg)
-![pytest 9.x](docs/badges/pytest.svg)
-![GitHub Actions CI](docs/badges/github-actions.svg)
-![Allure reporting](docs/badges/allure.svg)
-[![Checkpoint: 13 passed, 1 expected xfail](docs/badges/checkpoint.svg)](#current-checkpoint)
+![Python 3.9+](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/python.svg)
+![Selenium WebDriver](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/selenium.svg)
+![pytest 9.x](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/pytest.svg)
+![GitHub Actions CI](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/github-actions.svg)
+![Allure reporting](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/allure.svg)
+[![Checkpoint: 13 passed, 1 expected xfail](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/checkpoint.svg)](#current-checkpoint)
 
 UI and API test automation for the SauceDemo store and the JSONPlaceholder REST API, built with Python, Selenium WebDriver, pytest, and GitHub Actions. The project combines manual test design, reusable page objects, a reusable API client, reporting hooks, and CI execution.
 
