@@ -1,41 +1,19 @@
-<div align="center">
+# Selenium QA Automation Framework
 
-# QA Automation Framework
+![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Selenium WebDriver](https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium&logoColor=white)
+![pytest 9.x](https://img.shields.io/badge/pytest-9.x-0A9EDC?logo=pytest&logoColor=white)
+![GitHub Actions CI](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white)
+![Allure reporting](https://img.shields.io/badge/Allure-Reporting-FF6A00)
+[![Checkpoint: 13 passed, 1 expected xfail](https://img.shields.io/badge/Checkpoint-13%20passed%20%C2%B7%201%20expected%20xfail-2EA44F)](#current-checkpoint)
 
-**Portfolio-ready QA automation project for UI testing, API testing, manual test design, reporting, and CI-friendly execution.**
+UI and API test automation for the SauceDemo store and the JSONPlaceholder REST API, built with Python, Selenium WebDriver, pytest, and GitHub Actions. The project combines manual test design, reusable page objects, a reusable API client, reporting hooks, and CI execution.
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-9.x-0A9EDC?logo=pytest&logoColor=white)
-![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium&logoColor=white)
-![Google Chrome](https://img.shields.io/badge/Chrome-UI%20Automation-4285F4?logo=googlechrome&logoColor=white)
+The suite has 14 automated tests: 10 UI tests for login, inventory, cart, and checkout, and 4 API tests for JSONPlaceholder `/posts`. The latest single-browser checkpoint finished with 13 passed and 1 expected failure, which documents SauceDemo's `error_user` checkout behavior. [Current checkpoint](#current-checkpoint)
 
-![Requests](https://img.shields.io/badge/Requests-API%20Testing-20232A?logo=python&logoColor=white)
-![JSON](https://img.shields.io/badge/JSON-Response%20Validation-000000?logo=json&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white)
-![Allure Report](https://img.shields.io/badge/Allure-Reporting-FF6A00?logo=allure&logoColor=white)
+This is an active portfolio project. It shows the finished test code and the QA thinking behind it: coverage planning, test data choices, validation strategy, and current suite health.
 
-![Checkpoint](https://img.shields.io/badge/Checkpoint-13%20Passed%20%7C%201%20Expected%20XFail-2EA44F)
-![Automated Tests](https://img.shields.io/badge/Automated%20Tests-14-6F42C1)
-![UI Tests](https://img.shields.io/badge/UI%20Tests-10-43B02A)
-![API Tests](https://img.shields.io/badge/API%20Tests-4-2D6CDF)
-
-</div>
-
----
-
-## 📌 Project Story
-
-This framework demonstrates a practical QA automation workflow: manual test design, Selenium UI automation, REST API checks, reusable page objects, reusable API client code, reporting hooks, lightweight Postman workspace scaffolding, and CI-ready execution.
-
-It is intentionally built as a portfolio project, so the repo shows both the finished test code and the QA thinking behind it: coverage planning, test data choices, validation strategy, and current suite health.
-
-The current automated API suite covers JSONPlaceholder `/posts` through a reusable client in `api/base_api_client.py`. Broader future API scenarios are tracked in the manual workbook and Postman scaffolding, but those cases are not implemented in pytest yet.
-
-> **Status:** Active work in progress. New scenarios and documentation are being added as the framework grows.
-
----
-
-## 🤖 AI Transparency
+## AI Transparency
 
 This project was built with AI assistance.
 
@@ -43,81 +21,19 @@ AI supported parts of the development process, including implementation, refacto
 
 Any AI-generated output was reviewed, adjusted, and validated before being accepted. Final responsibility for the code, documentation, and test behavior remains with the repository owner.
 
----
+## Current Tests
 
-## ✨ Highlights
-
-| Area | What This Shows |
-|---|---|
-| UI automation | SauceDemo login, inventory, cart, and checkout workflows |
-| API automation | Current JSONPlaceholder `/posts` coverage via reusable client, plus Postman scaffolding for future REST expansion |
-| Test design | Manual UI + API workbook with 18 documented cases |
-| Framework structure | Pytest fixtures, Selenium Page Object Model, reusable API client |
-| Reporting | Console progress logs, HTML reports, Allure results, failure screenshots |
-| CI readiness | GitHub Actions workflow for headless Chrome UI execution with HTML and JSON report artifacts |
-| Quality signal | 14 logical tests total (10 UI, 4 API); default `pytest` runs the 10 UI tests across Chrome and Firefox |
-
----
-
-## 🔗 Quick Navigation
-
-| Portfolio Asset | Link |
-|---|---|
-| Manual UI and API workbook | [docs/saucedemo_manual_test_cases_with_api.xlsx](docs/saucedemo_manual_test_cases_with_api.xlsx) |
-| API testing scope (current automated scope) | [test_artifacts/api_posts_test_cases.md](test_artifacts/api_posts_test_cases.md) |
-| Login UI test notes | [test_artifacts/ui_login_test_cases.md](test_artifacts/ui_login_test_cases.md) |
-| Checkout UI test notes | [test_artifacts/ui_checkout_test_cases.md](test_artifacts/ui_checkout_test_cases.md) |
-| API test implementation (current automated scope) | [tests/api/test_posts_api.py](tests/api/test_posts_api.py) |
-| Checkout test implementation | [tests/ui/test_checkout.py](tests/ui/test_checkout.py) |
-| API client | [api/base_api_client.py](api/base_api_client.py) |
-| Postman workspace scaffold | [.postman/resources.yaml](.postman/resources.yaml) |
-| Postman environment scaffold | [postman/environments/New Environment.environment.yaml](postman/environments/New%20Environment.environment.yaml) |
-| Postman globals scaffold | [postman/globals/workspace.globals.yaml](postman/globals/workspace.globals.yaml) |
-| UI tests | [tests/ui/](tests/ui/) |
-| Page objects | [pages/](pages/) |
-| CI workflow | [.github/workflows/python-test.yml](.github/workflows/python-test.yml) |
-
-The manual workbook tracks broader future API scenarios under `TC_API_001` through `TC_API_008`; the current automated API suite in this repo still targets JSONPlaceholder `/posts`.
-
----
-
-## 🧰 Tech Stack
-
-| Layer | Tools |
-|---|---|
-| Language | Python |
-| Test runner | Pytest |
-| UI automation | Selenium WebDriver, Chrome, Firefox, webdriver-manager |
-| API automation | requests |
-| Reporting | pytest-html, pytest-json-report, allure-pytest |
-| Architecture | Page Object Model, shared fixtures, reusable client classes |
-| CI | GitHub Actions |
-
----
-
-## 🧪 Automated Coverage
-
-| Suite | Coverage | Automated Checks |
-|---|---|---|
+| Suite | Coverage | Automated checks |
+| --- | --- | --- |
 | Login UI | Standard and locked-out user paths | Redirect validation, inventory load checks, error message checks |
 | Inventory UI | Product sorting and product details | Price ordering, item count stability, detail page data consistency |
 | Cart UI | Add, remove, and reset state | Badge count, cart contents, removal sync, reset app state behavior |
 | Checkout UI | Successful checkout, validation, and `error_user` behavior | Overview item consistency, required-field validation, completion state observation |
-| API automation | Current JSONPlaceholder `/posts` coverage through the shared API client | `GET /posts`, `GET /posts/1`, `POST /posts`, and `DELETE /posts/1` with response validation |
+| API | JSONPlaceholder `/posts` through the shared API client | `GET /posts`, `GET /posts/1`, `POST /posts`, and `DELETE /posts/1` with response validation |
 
-See [test_artifacts/api_posts_test_cases.md](test_artifacts/api_posts_test_cases.md) for the current automated API scope. Broader future API coverage is documented in the workbook and Postman assets, not yet implemented in `tests/api/test_posts_api.py`.
+The API suite uses the reusable client in [api/base_api_client.py](api/base_api_client.py). See [test_artifacts/api_posts_test_cases.md](test_artifacts/api_posts_test_cases.md) for its current scope. Broader API scenarios are planned in the manual workbook and Postman scaffolding but are not implemented in pytest yet.
 
----
-
-## 🗺️ Planned API Expansion
-
-The workbook and Postman scaffolding reserve future API cases under `TC_API_001` through `TC_API_008`.
-
-Those cases are planned project scope, not part of the current automated pytest API suite.
-
----
-
-## ✅ Current Checkpoint
+## Current Checkpoint
 
 Latest verified single-browser full-suite checkpoint:
 
@@ -131,29 +47,23 @@ Latest verified result:
 13 passed, 1 xfailed
 ```
 
-The expected `xfail` documents SauceDemo `error_user` checkout behavior. It is intentionally tracked because the abnormal behavior is useful QA evidence, not a hidden failure.
+The expected `xfail` documents SauceDemo `error_user` checkout behavior. It is tracked on purpose because the abnormal behavior is useful QA evidence, not a hidden failure.
 
-Default `pytest` behavior is different from the checkpoint above: `pytest.ini` excludes `api` by default, and the root `conftest.py` fans UI tests out across `chrome,firefox`.
+A plain `pytest` run behaves differently from the checkpoint above: `pytest.ini` excludes `api` by default, and the root `conftest.py` runs the 10 UI tests in both Chrome and Firefox.
 
----
+## Tech Stack
 
-## 📘 Manual Test Case Assets
+| Layer | Tools |
+| --- | --- |
+| Language | Python |
+| Test runner | pytest |
+| UI automation | Selenium WebDriver, Chrome, Firefox, webdriver-manager |
+| API automation | requests |
+| Reporting | pytest-html, pytest-json-report, allure-pytest |
+| Architecture | Page Object Model, shared fixtures, reusable client classes |
+| CI | GitHub Actions |
 
-The current workbook is [docs/saucedemo_manual_test_cases_with_api.xlsx](docs/saucedemo_manual_test_cases_with_api.xlsx).
-
-It replaces the previous `docs/manual_test_cases.xlsx` workbook and includes:
-
-| Manual Suite | Count | Case IDs |
-|---|---:|---|
-| SauceDemo UI | 10 | `TC_LOGIN_001`, `TC_LOGIN_002`, `TC_INV_001`, `TC_INV_002`, `TC_CART_001`, `TC_CART_002`, `TC_CART_003`, `TC_CHECKOUT_001`, `TC_CHECKOUT_002`, `TC_CHECKOUT_003` |
-| API scenarios | 8 | `TC_API_001` through `TC_API_008` |
-| Summary tracker | 1 sheet | Execution status, priority, and automation readiness |
-
-The UI automation now maps to the current login, inventory, cart, and checkout case IDs in the workbook.
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 qa-automation-framework/
@@ -195,32 +105,28 @@ qa-automation-framework/
 └── README.md
 ```
 
----
+## Setup
 
-## ⚙️ Setup
-
-### Prerequisites
+Prerequisites:
 
 - Python 3.9+
 - pip
 - Chrome or Firefox for UI execution
 
-### Installation
+Installation:
 
 ```bash
-git clone <repository_url>
+git clone https://github.com/abuyanovski/qa-automation-framework.git
 cd qa-automation-framework
 pip install -r requirements.txt
 ```
 
----
-
-## 🛠️ Configuration
+## Configuration
 
 The framework reads settings from environment variables in [config/config.py](config/config.py).
 
 | Variable | Purpose | Default |
-|---|---|---|
+| --- | --- | --- |
 | `BASE_URL` | UI base URL placeholder | `http://www.example.com` |
 | `API_BASE_URL` | API base URL | `http://jsonplaceholder.typicode.com` |
 | `BROWSER` | Browser selection for UI tests. Supports `chrome`, `firefox`, `all`, or comma-separated values | `chrome,firefox` |
@@ -232,38 +138,34 @@ The framework reads settings from environment variables in [config/config.py](co
 | `CHROMEDRIVER_PATH` | Optional ChromeDriver executable path | unset |
 | `GECKODRIVER_PATH` | Optional GeckoDriver executable path | unset |
 
-Notes:
-
 - `BASE_URL` exists in config, but the current SauceDemo page objects still use direct page URLs.
 - UI tests select browsers with the pytest `--browser` option or the `BROWSER` environment variable. Supported values are `chrome`, `firefox`, `all`, or comma-separated values such as `chrome,firefox`. The command-line option takes precedence.
 - The GitHub Actions workflow sets `HEADLESS=true` for CI runs.
-- The shared API client now returns raw responses so negative REST cases can assert expected error payloads such as `400`, `404`, and later `422` directly in pytest.
+- The shared API client returns raw responses, so negative REST cases can assert expected error payloads such as `400`, `404`, and later `422` directly in pytest.
 
----
-
-## 🚀 Running Tests
+## Running the Tests
 
 | Goal | Command |
-|---|---|
-| Default UI matrix run across Chrome and Firefox | `pytest` |
+| --- | --- |
+| Default UI run across Chrome and Firefox | `pytest` |
 | All UI tests across Chrome and Firefox | `pytest tests/ui` |
 | UI tests in Chrome | `pytest tests/ui --browser chrome` |
 | UI tests in Firefox | `pytest tests/ui --browser firefox` |
 | UI tests in both browsers explicitly | `pytest tests/ui --browser chrome,firefox` |
 | Full suite in one browser | `pytest -m "ui or api" --browser chrome` |
-| Full suite with default UI browser matrix | `pytest -m "ui or api"` |
+| Full suite with the default UI browsers | `pytest -m "ui or api"` |
 | API tests only | `pytest -m api` |
 | Login tests | `pytest tests/ui/test_login.py` |
 | Checkout tests | `pytest tests/ui/test_checkout.py` |
 | API posts tests | `pytest tests/api/test_posts_api.py -m api` |
 
-PowerShell headless full-suite run:
+Headless full-suite run in PowerShell:
 
 ```powershell
 $env:HEADLESS="True"; pytest -m "ui or api"
 ```
 
-Run specific examples:
+Run a single test:
 
 ```bash
 pytest tests/ui/test_login.py::TestLogin::test_successful_login_TC_LOGIN_001
@@ -271,12 +173,10 @@ pytest tests/ui/test_checkout.py::TestCheckout::test_successful_checkout_with_va
 pytest tests/api/test_posts_api.py::TestPostsApi::test_get_single_post -m api
 ```
 
----
+## Reporting
 
-## 📊 Reporting
-
-| Report Type | Command / Behavior |
-|---|---|
+| Report type | Command or behavior |
+| --- | --- |
 | Console progress | Built into pytest hooks in `conftest.py` |
 | HTML report | `pytest tests/ui --html=reports/ui-report.html --self-contained-html` |
 | Failure screenshots | Captured automatically for UI failures |
@@ -289,47 +189,41 @@ Serve Allure locally after installing the Allure CLI:
 allure serve allure-results
 ```
 
----
+Generated output in `reports/`, `allure-results/`, and `screenshots/` is ignored by Git except for placeholder files.
 
-## 🔄 CI/CD
+## Continuous Integration
 
-The GitHub Actions workflow in [.github/workflows/python-test.yml](.github/workflows/python-test.yml) currently:
+The [GitHub Actions workflow](.github/workflows/python-test.yml) runs on pushes and pull requests to `main`. It:
 
-- runs on pushes and pull requests to `main`
-- installs dependencies
-- executes UI tests only, in headless Chrome, with JSON and self-contained HTML reporting enabled
-- uploads the generated `reports/` directory as a build artifact
+- Installs the dependencies.
+- Runs the UI tests in headless Chrome with JSON and self-contained HTML reports.
+- Uploads the `reports/` directory as a build artifact.
 
-The workflow sets:
+The workflow sets `BASE_URL=https://www.saucedemo.com`, `BROWSER=chrome`, and `HEADLESS=true`.
 
-- `BASE_URL=https://www.saucedemo.com`
-- `BROWSER=chrome`
-- `HEADLESS=true`
+## Test Documentation
 
----
+The manual workbook, [docs/saucedemo_manual_test_cases_with_api.xlsx](docs/saucedemo_manual_test_cases_with_api.xlsx), documents 18 cases. The UI automation maps to its login, inventory, cart, and checkout case IDs.
 
-## 📚 Documentation and QA Assets
+| Manual suite | Count | Case IDs |
+| --- | ---: | --- |
+| SauceDemo UI | 10 | `TC_LOGIN_001`, `TC_LOGIN_002`, `TC_INV_001`, `TC_INV_002`, `TC_CART_001`, `TC_CART_002`, `TC_CART_003`, `TC_CHECKOUT_001`, `TC_CHECKOUT_002`, `TC_CHECKOUT_003` |
+| API scenarios | 8 | `TC_API_001` through `TC_API_008` |
+| Summary tracker | 1 sheet | Execution status, priority, and automation readiness |
 
 | Asset | Purpose |
-|---|---|
-| [docs/](docs/) | Manual test workbooks and higher-level project materials |
-| [test_artifacts/](test_artifacts/) | Generated/manual QA assets and coverage notes |
-| [docs/saucedemo_manual_test_cases_with_api.xlsx](docs/saucedemo_manual_test_cases_with_api.xlsx) | Current UI + API manual workbook |
-| [test_artifacts/api_posts_test_cases.md](test_artifacts/api_posts_test_cases.md) | Automated API testing scope |
-| [test_artifacts/ui_checkout_test_cases.md](test_artifacts/ui_checkout_test_cases.md) | Checkout UI testing scope |
-| [test_artifacts/ui_login_test_cases.md](test_artifacts/ui_login_test_cases.md) | Login UI testing scope |
-| [test_artifacts/saucedemo_manual_test_cases_regenerated.md](test_artifacts/saucedemo_manual_test_cases_regenerated.md) | Manual SauceDemo E2E scenarios |
+| --- | --- |
+| [test_artifacts/api_posts_test_cases.md](test_artifacts/api_posts_test_cases.md) | Current automated API scope |
+| [test_artifacts/ui_login_test_cases.md](test_artifacts/ui_login_test_cases.md) | Login UI test notes |
+| [test_artifacts/ui_checkout_test_cases.md](test_artifacts/ui_checkout_test_cases.md) | Checkout UI test notes |
+| [test_artifacts/saucedemo_manual_test_cases_regenerated.md](test_artifacts/saucedemo_manual_test_cases_regenerated.md) | Manual SauceDemo end-to-end scenarios |
+| [tests/ui/](tests/ui/) and [pages/](pages/) | UI tests and page objects |
+| [tests/api/test_posts_api.py](tests/api/test_posts_api.py) and [api/base_api_client.py](api/base_api_client.py) | API tests and the shared client |
 | [.postman/resources.yaml](.postman/resources.yaml) | Postman local workspace registration |
 | [postman/environments/New Environment.environment.yaml](postman/environments/New%20Environment.environment.yaml) | Starter Postman environment |
 | [postman/globals/workspace.globals.yaml](postman/globals/workspace.globals.yaml) | Starter Postman globals |
 
-Generated runtime output may appear in `reports/`, `allure-results/`, and `screenshots/`; those outputs are ignored by Git except for placeholder files.
+## Next Development Steps
 
----
-
-## 📝 Notes
-
-- This is an active portfolio project, so new automation and documentation will continue to be added.
-- Current automated coverage focuses on representative UI and API flows rather than full application coverage.
-- The suite documents both clean passing behavior and known abnormal behavior through an expected `xfail`.
-- Generated report, screenshot, cache, virtual environment, and IDE files are ignored by Git.
+- Automate the planned API cases `TC_API_001` through `TC_API_008`. The workbook and Postman scaffolding reserve them, but they are not part of the current pytest API suite.
+- Add more UI and API scenarios. Current automation covers representative flows, not the full application.
