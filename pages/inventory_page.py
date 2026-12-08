@@ -37,8 +37,10 @@ class InventoryPage(BasePage):
         return len(items)
 
     def is_loaded(self):
-        title = self.get_text(self.INVENTORY_PAGE_TITLE)
-        return title == "Products" and self.get_inventory_items_count() > 0
+        return (
+            self.has_text(self.INVENTORY_PAGE_TITLE, "Products")
+            and self.get_inventory_items_count() > 0
+        )
 
     def sort_by_price_low_to_high(self):
         dropdown = self.wait_for_visibility(self.SORT_DROPDOWN)
