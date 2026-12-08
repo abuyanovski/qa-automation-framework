@@ -1,3 +1,4 @@
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
@@ -9,7 +10,12 @@ from config.config import Config
 class BasePage:
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, Config.EXPLICIT_WAIT)
+        # SauceDemo re-renders elements as pages change. Ignoring stale elements
+        # lets a wait find the element again on its next poll instead of failing.
+        self.wait = WebDriverWait(
+            driver, Config.EXPLICIT_WAIT,
+            ignored_exceptions=(StaleElementReferenceException,)
+        )
 
     def open_url(self, url):
         self.driver.get(url)
@@ -46,8 +52,25 @@ class BasePage:
         element.send_keys(text)
 
     def get_text(self, locator):
-        element = self.wait_for_visibility(locator)
-        return element.text
+        try:
+            return self.wait_for_visibility(locator).text
+        except StaleElementReferenceException:
+            # The page replaced the element after the wait found it; find it again.
+            return self.wait_for_visibility(locator).text
+
+    def has_text(self, locator, expected_text):
+        """Return True once the element shows expected_text, or False when the wait ends.
+
+        Every SauceDemo page uses the same .title element. Right after a click, the
+        previous page's title is still on screen, so waiting for any visible title
+        can read the old page. Waiting for the expected text avoids that.
+        """
+        try:
+            return self.wait.until(
+                lambda driver: driver.find_element(*locator).text == expected_text
+            )
+        except TimeoutException:
+            return False
 
     def find_elements(self, locator):
         return self.driver.find_elements(*locator)
