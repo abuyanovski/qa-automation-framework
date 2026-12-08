@@ -20,13 +20,13 @@ class CheckoutPage(BasePage):
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
 
     def is_information_step_loaded(self):
-        return self.get_text(self.CHECKOUT_TITLE) == "Checkout: Your Information"
+        return self.has_text(self.CHECKOUT_TITLE, "Checkout: Your Information")
 
     def is_overview_step_loaded(self):
-        return self.get_text(self.CHECKOUT_TITLE) == "Checkout: Overview"
+        return self.has_text(self.CHECKOUT_TITLE, "Checkout: Overview")
 
     def is_complete_step_loaded(self):
-        return self.get_text(self.CHECKOUT_TITLE) == "Checkout: Complete!"
+        return self.has_text(self.CHECKOUT_TITLE, "Checkout: Complete!")
 
     def enter_first_name(self, first_name):
         self.type_text(self.FIRST_NAME_INPUT, first_name)

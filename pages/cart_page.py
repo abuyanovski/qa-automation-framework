@@ -17,8 +17,7 @@ class CartPage(BasePage):
 
     # == PAGE ACTIONS ==
     def is_loaded(self):
-        title = self.get_text(self.CART_PAGE_TITLE)
-        return title == "Your Cart"
+        return self.has_text(self.CART_PAGE_TITLE, "Your Cart")
 
     def get_cart_items_count(self):
         items = self.find_elements(self.CART_ITEMS)
