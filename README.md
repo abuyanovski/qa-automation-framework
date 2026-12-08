@@ -1,11 +1,11 @@
 # Selenium QA Automation Framework
 
-![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
-![Selenium WebDriver](https://img.shields.io/badge/Selenium-WebDriver-43B02A?logo=selenium&logoColor=white)
-![pytest 9.x](https://img.shields.io/badge/pytest-9.x-0A9EDC?logo=pytest&logoColor=white)
-![GitHub Actions CI](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white)
-![Allure reporting](https://img.shields.io/badge/Allure-Reporting-FF6A00)
-[![Checkpoint: 13 passed, 1 expected xfail](https://img.shields.io/badge/Checkpoint-13%20passed%20%C2%B7%201%20expected%20xfail-2EA44F)](#current-checkpoint)
+![Python 3.9+](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/python.svg)
+![Selenium WebDriver](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/selenium.svg)
+![pytest 9.x](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/pytest.svg)
+![GitHub Actions CI](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/github-actions.svg)
+![Allure reporting](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/allure.svg)
+[![Checkpoint: 13 passed, 1 expected xfail](https://cdn.jsdelivr.net/gh/abuyanovski/qa-automation-framework@main/docs/badges/checkpoint.svg)](#current-checkpoint)
 
 UI and API test automation for the SauceDemo store and the JSONPlaceholder REST API, built with Python, Selenium WebDriver, pytest, and GitHub Actions. The project combines manual test design, reusable page objects, a reusable API client, reporting hooks, and CI execution.
 
@@ -75,6 +75,7 @@ qa-automation-framework/
 ├── config/
 │   └── config.py
 ├── docs/
+│   ├── badges/
 │   └── saucedemo_manual_test_cases_with_api.xlsx
 ├── allure-results/
 ├── pages/
