@@ -35,14 +35,10 @@ class DriverFactory:
         if configured_path and Path(configured_path).is_file():
             return ChromeService(configured_path)
 
-        cached_driver = DriverFactory._latest_cached_driver_path("chromedriver", "chromedriver.exe")
-        if cached_driver:
-            return ChromeService(cached_driver)
-
-        path_driver = shutil.which("chromedriver")
-        if path_driver:
-            return ChromeService(path_driver)
-
+        # ChromeDriver only works with the Chrome major version it was built for, so
+        # the newest cached or PATH driver stops working after a Chrome update.
+        # webdriver-manager checks the installed Chrome version and reuses or
+        # downloads the matching driver.
         return ChromeService(ChromeDriverManager().install())
 
     @staticmethod
